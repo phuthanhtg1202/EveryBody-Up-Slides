@@ -1,0 +1,2231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU 2 Unit 2 Lesson 4 - Slideshow</title>
+<style>
+  :root{
+    --ink:#130d2b;
+    --void:#090717;
+    --void-2:#151137;
+    --royal:#2f276b;
+    --mist:#8171d8;
+    --pearl:#f5f0ff;
+    --paper:#fffaf0;
+    --gold:#ffd875;
+    --gold-2:#ffedaa;
+    --aqua:#66f1e0;
+    --pink:#ff8fb7;
+    --blue:#76a9ff;
+    --good:#52d47d;
+    --bad:#ff5f71;
+    --shadow:0 14px 30px rgba(4,3,14,.36);
+    --line:rgba(255,216,117,.74);
+    --display-font:"Cinzel Decorative","Cinzel","Palatino Linotype",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;overflow:hidden}
+  body{
+    color:var(--pearl);
+    background:var(--void);
+    font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+  }
+  button,input{font:inherit}
+  button{border:0;color:inherit;cursor:pointer}
+  img{display:block;max-width:100%}
+
+  .deck{
+    position:relative;
+    width:100vw;
+    height:100svh;
+    min-height:620px;
+    overflow:hidden;
+    background:var(--void);
+  }
+  .slide{
+    position:absolute;
+    inset:0;
+    display:none;
+    padding:34px 64px 112px;
+    isolation:isolate;
+    background-image:
+      radial-gradient(circle at 18% 12%,rgba(102,241,224,.16),transparent 24%),
+      linear-gradient(90deg,rgba(5,4,16,.82),rgba(5,4,16,.34) 48%,rgba(5,4,16,.78)),
+      linear-gradient(180deg,rgba(21,17,55,.2),rgba(9,7,23,.82)),
+      var(--slide-bg);
+    background-size:cover;
+    background-position:center;
+  }
+  .slide.active{
+    display:block;
+    animation:slideIn .38s ease both;
+  }
+  .slide:before{
+    content:"";
+    position:absolute;
+    inset:-8%;
+    z-index:-1;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle,rgba(255,237,170,.92) 0 1px,transparent 1.8px),
+      radial-gradient(circle,rgba(102,241,224,.75) 0 1px,transparent 1.6px);
+    background-size:90px 90px,136px 136px;
+    opacity:.44;
+    animation:starsFloat 22s linear infinite;
+  }
+  .slide:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      linear-gradient(180deg,transparent 0 72%,rgba(9,7,23,.76)),
+      repeating-linear-gradient(115deg,rgba(255,216,117,.06) 0 2px,transparent 2px 52px);
+  }
+  .slide.clean-bg{
+    background-color:#151137;
+    background-image:
+      radial-gradient(circle at 18% 15%,rgba(102,241,224,.18),transparent 22%),
+      radial-gradient(circle at 78% 16%,rgba(255,216,117,.16),transparent 18%),
+      linear-gradient(135deg,#0b0820 0%,#211853 50%,#12102e 100%);
+  }
+  .slide.clean-bg:before{opacity:.2}
+  .slide.clean-bg:after{
+    background:
+      linear-gradient(180deg,rgba(9,7,23,.08),rgba(9,7,23,.38)),
+      repeating-linear-gradient(115deg,rgba(255,216,117,.035) 0 2px,transparent 2px 70px);
+  }
+  .slide-inner{
+    position:relative;
+    z-index:2;
+    width:min(1320px,100%);
+    height:100%;
+    margin:0 auto;
+  }
+  @keyframes slideIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes starsFloat{
+    from{transform:translate3d(0,0,0)}
+    to{transform:translate3d(90px,90px,0)}
+  }
+  @keyframes floatSlow{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
+  }
+  @keyframes medFloat{
+    0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}
+    50%{transform:translate3d(0,-16px,0) rotate(6deg)}
+  }
+  @keyframes doctorFlyIn{
+    0%{opacity:0;transform:translate3d(-75vw,16px,0) rotate(-10deg) scale(.78)}
+    68%{opacity:1;transform:translate3d(10px,-8px,0) rotate(3deg) scale(1.03)}
+    100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  }
+
+  .centered{
+    height:100%;
+    display:grid;
+    place-items:center;
+    text-align:center;
+  }
+  .hero-grid,.two-col,.practice-grid{
+    height:100%;
+    display:grid;
+    grid-template-columns:minmax(360px,.92fr) minmax(420px,1.08fr);
+    gap:42px;
+    align-items:center;
+  }
+  .practice-grid{grid-template-columns:minmax(420px,1fr) minmax(400px,.9fr)}
+  .stack{display:flex;flex-direction:column;gap:18px}
+  .center-stack{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:38px;
+    padding:6px 18px;
+    border:2px solid var(--line);
+    border-radius:999px;
+    background:rgba(8,6,22,.64);
+    color:var(--gold-2);
+    font-size:.95rem;
+    font-weight:900;
+    text-transform:uppercase;
+    box-shadow:0 0 24px rgba(255,216,117,.18);
+  }
+  h1,h2,h3,p{margin:0}
+  h1,h2{
+    font-family:var(--display-font);
+    color:#fff9dc;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:0;
+    text-shadow:0 5px 0 rgba(8,6,22,.86),0 0 22px rgba(255,216,117,.4);
+  }
+  h1{font-size:5.8rem;line-height:.92}
+  h2{font-size:4.4rem;line-height:.96}
+  h3{
+    color:var(--ink);
+    font-size:2rem;
+    line-height:1.05;
+  }
+  .lead{
+    max-width:760px;
+    color:#f7edff;
+    font-size:1.55rem;
+    line-height:1.3;
+    font-weight:900;
+    text-shadow:0 3px 10px rgba(5,4,15,.84);
+  }
+  .small-note{
+    color:#f7edff;
+    font-size:1.05rem;
+    line-height:1.35;
+    font-weight:900;
+    text-shadow:0 2px 8px rgba(5,4,15,.72);
+  }
+  .vn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:54px;
+    padding:10px 18px;
+    border:3px solid rgba(255,216,117,.78);
+    border-radius:999px;
+    background:rgba(255,250,240,.98);
+    color:#2f1d68;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:1.55rem;
+    font-weight:1000;
+    line-height:1.16;
+    text-shadow:none;
+    box-shadow:0 5px 0 var(--ink),0 12px 22px rgba(5,4,15,.22);
+  }
+  .vn.block{
+    display:flex;
+    width:fit-content;
+    max-width:100%;
+    border-radius:8px;
+    text-align:left;
+  }
+  .translation-grid{
+    width:min(980px,100%);
+    display:grid;
+    grid-template-columns:repeat(2,minmax(240px,1fr));
+    gap:16px;
+  }
+  .translation-card{
+    min-height:142px;
+    padding:18px;
+    display:grid;
+    grid-template-columns:106px 1fr;
+    gap:16px;
+    align-items:center;
+    text-align:left;
+  }
+  .translation-card img{
+    width:106px;
+    height:106px;
+    object-fit:contain;
+  }
+  .translation-card b{
+    display:block;
+    color:var(--ink);
+    font-size:1.8rem;
+    line-height:1;
+  }
+  .translation-card span{
+    color:#3b2475;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:1.72rem;
+    font-weight:1000;
+  }
+
+  .paper,.place-card,.job-card,.answer-btn,.word-chip,.dialogue,.number-card,.sentence-card{
+    color:var(--ink);
+    border:3px solid var(--ink);
+    border-radius:8px;
+    background:rgba(255,250,240,.95);
+    box-shadow:0 7px 0 var(--ink),var(--shadow);
+  }
+  .paper{padding:24px}
+  .glass{
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:rgba(8,6,22,.54);
+    box-shadow:0 0 28px rgba(102,241,224,.14), inset 0 0 22px rgba(255,216,117,.1);
+  }
+
+  .cover-places{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(160px,1fr));
+    gap:18px;
+  }
+  .place-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(150px,1fr));
+    gap:18px;
+  }
+  .place-card,.job-card{
+    position:relative;
+    min-height:184px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    overflow:hidden;
+  }
+  .place-card:after,.job-card:after{
+    content:"";
+    position:absolute;
+    inset:auto 10% -28px;
+    height:44px;
+    border-radius:50%;
+    background:rgba(47,39,107,.16);
+    filter:blur(8px);
+  }
+  .place-card img,.job-card img{
+    position:relative;
+    z-index:1;
+    width:min(76%,150px);
+    aspect-ratio:1;
+    object-fit:contain;
+    filter:drop-shadow(0 10px 10px rgba(0,0,0,.2));
+  }
+  .place-card b,.job-card b{
+    position:relative;
+    z-index:1;
+    font-size:1.55rem;
+    line-height:1;
+    text-align:center;
+  }
+  .place-card span,.job-card span{
+    position:relative;
+    z-index:1;
+    color:#5f4b87;
+    font-weight:900;
+  }
+  .job-card img,.sentence-card img,.number-card .job-figure,.rescue-card > img{
+    border:2px solid rgba(255,216,117,.5);
+    border-radius:10px;
+    background:#120e2b;
+    box-shadow:0 12px 16px rgba(5,4,15,.24);
+  }
+  .hero-art{
+    min-height:460px;
+    display:grid;
+    place-items:center;
+  }
+  .hero-art img{
+    width:min(380px,82%);
+    animation:floatSlow 5.6s ease-in-out infinite;
+    filter:drop-shadow(0 26px 24px rgba(0,0,0,.42));
+  }
+  .vocab-frame{
+    position:relative;
+    min-height:520px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+  }
+  .vocab-frame img{
+    width:min(430px,86%);
+    max-height:62vh;
+    object-fit:contain;
+    filter:drop-shadow(0 22px 22px rgba(0,0,0,.32));
+    animation:floatSlow 5.5s ease-in-out infinite;
+  }
+  .hospital-showcase,.school-showcase{
+    background:
+      radial-gradient(circle at 50% 44%,rgba(102,241,224,.18),transparent 34%),
+      radial-gradient(circle at 50% 70%,rgba(255,216,117,.12),transparent 28%),
+      linear-gradient(145deg,#0a071c,#21184c 58%,#0d0924);
+    border-color:var(--gold);
+  }
+  .vocab-frame .place-main{
+    position:relative;
+    z-index:3;
+    width:min(86%,560px);
+    max-height:72vh;
+    object-fit:contain;
+    animation:floatSlow 5.5s ease-in-out infinite;
+    filter:drop-shadow(0 24px 24px rgba(5,4,15,.28));
+  }
+  .equipment-cluster{
+    position:absolute;
+    z-index:2;
+    width:clamp(74px,12vw,132px);
+    height:auto;
+    object-fit:contain;
+    opacity:.94;
+    animation:medFloat 5.2s ease-in-out infinite;
+    filter:drop-shadow(0 12px 14px rgba(5,4,15,.24));
+    pointer-events:none;
+  }
+  .equipment-left{
+    left:5%;
+    top:17%;
+  }
+  .equipment-right{
+    right:5%;
+    bottom:16%;
+    animation-delay:.65s;
+  }
+  .mini-equipment{
+    position:absolute;
+    left:6px;
+    top:4px;
+    z-index:4;
+    width:52px;
+    height:52px;
+    object-fit:contain;
+    animation:medFloat 4.2s ease-in-out infinite;
+    filter:drop-shadow(0 8px 8px rgba(5,4,15,.22));
+    pointer-events:none;
+  }
+  .doctor-teach-stage{
+    position:relative;
+    min-height:510px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 62% 46%,rgba(102,241,224,.18),transparent 28%),
+      radial-gradient(circle at 48% 72%,rgba(255,216,117,.13),transparent 24%),
+      linear-gradient(145deg,#0a071c,#21184c 58%,#0d0924);
+    border-color:var(--gold);
+  }
+  .doctor-teach-stage .place-png{
+    position:absolute;
+    right:2%;
+    bottom:3%;
+    z-index:1;
+    width:min(560px,72%);
+    filter:drop-shadow(0 20px 18px rgba(5,4,15,.25));
+  }
+  .doctor-teach-stage .doctor-png{
+    position:absolute;
+    left:7%;
+    bottom:9%;
+    z-index:2;
+    width:min(240px,32%);
+    border:2px solid rgba(255,216,117,.55);
+    border-radius:10px;
+    background:#120e2b;
+    animation:doctorFlyIn 1.35s cubic-bezier(.2,.88,.2,1) both, floatSlow 5.8s ease-in-out 1.35s infinite;
+    filter:drop-shadow(0 22px 18px rgba(5,4,15,.32));
+  }
+  .word-xl{
+    color:#fff9dc;
+    font-family:var(--display-font);
+    font-size:5.4rem;
+    line-height:.92;
+    font-weight:900;
+    text-transform:uppercase;
+    text-shadow:0 6px 0 rgba(8,6,22,.9),0 0 24px rgba(255,216,117,.36);
+  }
+  .sentence-strip,.dialogue{
+    min-height:74px;
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--ink);
+    font-size:2rem;
+    font-weight:1000;
+    line-height:1.12;
+    text-align:center;
+  }
+  .dialogue{
+    position:relative;
+    min-height:104px;
+    border-radius:8px;
+    background:rgba(255,250,240,.98);
+  }
+  .dialogue.ask{align-self:flex-start}
+  .dialogue.answer{align-self:flex-end;background:#fff0bf}
+  .dialogue-row{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .button-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+  }
+  .nav-btn,.sound-btn,.mini-btn{
+    min-height:48px;
+    padding:9px 18px;
+    border:3px solid var(--ink);
+    border-radius:8px;
+    background:var(--gold);
+    color:var(--ink);
+    font-size:1rem;
+    font-weight:1000;
+    box-shadow:0 5px 0 var(--ink);
+  }
+  .sound-btn{display:none}
+  .mini-btn{background:var(--pink)}
+  .nav-btn:active,.sound-btn:active,.mini-btn:active,.answer-btn:active,.word-chip:active{
+    transform:translateY(3px);
+    box-shadow:0 2px 0 var(--ink);
+  }
+  .nav-btn:disabled{
+    opacity:.48;
+    cursor:not-allowed;
+  }
+
+  .answer-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(180px,1fr));
+    gap:16px;
+    width:100%;
+  }
+  .answer-btn{
+    min-height:78px;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:1.35rem;
+    font-weight:1000;
+    text-align:center;
+  }
+  .answer-btn img{
+    width:62px;
+    height:62px;
+    object-fit:contain;
+  }
+  .answer-btn.correct,.word-chip.correct,.number-card.correct,input.correct{
+    background:#dbffe5;
+    border-color:#0c6d31;
+  }
+  .answer-btn.wrong,.word-chip.wrong,.number-card.wrong,input.wrong{
+    background:#ffe1e5;
+    border-color:#9d1322;
+  }
+  .feedback{
+    min-height:32px;
+    color:#fff8e9;
+    font-size:1.15rem;
+    font-weight:1000;
+    text-align:center;
+    text-shadow:0 2px 8px rgba(0,0,0,.74);
+  }
+  .feedback.dark{
+    color:var(--ink);
+    text-shadow:none;
+  }
+
+  .pattern-box{
+    display:grid;
+    gap:14px;
+    padding:24px;
+  }
+  .pattern-line{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:14px;
+    color:var(--ink);
+    font-size:2rem;
+    font-weight:1000;
+    line-height:1.12;
+  }
+  .pattern-line span{
+    display:flex;
+    min-height:70px;
+    align-items:center;
+    justify-content:center;
+    gap:.16em;
+    padding:10px 14px;
+    border:3px solid var(--ink);
+    border-radius:8px;
+    background:#fff7dc;
+  }
+  .pattern-line b{
+    color:#5c35ad;
+    margin:0 .1em;
+  }
+  .grammar-note{
+    width:min(920px,100%);
+    padding:18px 20px;
+    display:grid;
+    gap:10px;
+    color:var(--ink);
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    text-align:left;
+    font-size:1.45rem;
+    font-weight:1000;
+    line-height:1.28;
+  }
+  .grammar-note strong{color:#5c35ad}
+
+  .match-stage{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .job-column,.place-column{
+    display:grid;
+    gap:12px;
+  }
+  .sentence-card{
+    min-height:84px;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:1.25rem;
+    font-weight:1000;
+  }
+  .sentence-card img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+    flex:0 0 auto;
+  }
+
+  .contraction-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(210px,1fr));
+    gap:18px;
+    width:100%;
+  }
+  .clap-card{
+    min-height:210px;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    text-align:center;
+  }
+  .clap-card small{
+    color:#705995;
+    font-size:1.1rem;
+    font-weight:900;
+  }
+  .clap-card b{
+    color:var(--ink);
+    font-size:3rem;
+    line-height:1;
+  }
+
+  .rescue-panel{
+    display:grid;
+    gap:18px;
+  }
+  .rescue-card{
+    min-height:320px;
+    padding:24px;
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:22px;
+    align-items:center;
+  }
+  .rescue-card > img{
+    width:190px;
+    max-height:230px;
+    object-fit:contain;
+    filter:drop-shadow(0 16px 14px rgba(0,0,0,.24));
+  }
+  .rescue-question{
+    display:grid;
+    gap:16px;
+  }
+  .rescue-question h3{font-size:2.7rem}
+  .rescue-dots{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+  }
+  .rescue-dot{
+    width:16px;
+    height:16px;
+    border:2px solid var(--gold-2);
+    border-radius:50%;
+    background:rgba(255,255,255,.18);
+  }
+  .rescue-dot.done{background:var(--good)}
+  .rescue-dot.now{background:var(--gold)}
+
+  .race-panel,.speed-panel{
+    width:min(980px,100%);
+    padding:20px;
+    display:grid;
+    gap:14px;
+    color:var(--ink);
+  }
+  .race-top,.score-line{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .race-prompt{
+    min-height:86px;
+    padding:16px;
+    display:grid;
+    place-items:center;
+    border:3px solid var(--ink);
+    border-radius:8px;
+    background:#fff7dc;
+    color:var(--ink);
+    font-size:clamp(2rem,4vw,3.6rem);
+    font-weight:1000;
+    line-height:1;
+    text-align:center;
+  }
+  .race-options{
+    width:100%;
+  }
+  .speed-card{
+    display:grid;
+    grid-template-columns:210px 1fr;
+    gap:20px;
+    align-items:center;
+  }
+  .speed-visual{
+    min-height:260px;
+    display:grid;
+    place-items:center;
+    border:3px solid var(--ink);
+    border-radius:8px;
+    background:linear-gradient(160deg,#121033,#2f276b);
+    box-shadow:0 6px 0 var(--ink);
+  }
+  .speed-visual img{
+    width:190px;
+    max-height:230px;
+    object-fit:contain;
+    filter:drop-shadow(0 16px 14px rgba(0,0,0,.32));
+  }
+  .speed-question{
+    display:grid;
+    gap:14px;
+  }
+  .speed-question h3{
+    font-size:2.45rem;
+  }
+
+  .number-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(230px,1fr));
+    gap:16px;
+  }
+  .number-card{
+    position:relative;
+    min-height:238px;
+    padding:14px 16px 18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+  }
+  .number-card img{
+    width:138px;
+    height:120px;
+    object-fit:contain;
+    filter:drop-shadow(0 10px 9px rgba(0,0,0,.2));
+  }
+  .number-art{
+    position:relative;
+    width:100%;
+    height:128px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+  }
+  .number-art .job-figure{
+    position:relative;
+    z-index:2;
+    width:112px;
+    height:104px;
+    object-fit:contain;
+  }
+  .number-art .place-badge{
+    position:relative;
+    z-index:3;
+    width:76px;
+    height:76px;
+    border:2px solid var(--ink);
+    border-radius:16px;
+    background:rgba(255,250,240,.96);
+    box-shadow:0 5px 0 var(--ink),0 9px 14px rgba(5,4,15,.2);
+    object-fit:contain;
+  }
+  .number-card b{
+    min-height:2.6em;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    line-height:1.05;
+    text-align:center;
+  }
+  .number-badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border:3px solid var(--ink);
+    border-radius:50%;
+    background:var(--gold);
+    color:var(--ink);
+    font-size:1.3rem;
+    font-weight:1000;
+  }
+
+  .word-bank{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+  }
+  .word-chip{
+    min-width:112px;
+    min-height:54px;
+    padding:10px 16px;
+    font-size:1.25rem;
+    font-weight:1000;
+  }
+  .word-chip.used{
+    opacity:.45;
+    transform:translateY(2px);
+  }
+  .thief-layout{
+    height:100%;
+    display:grid;
+    grid-template-columns:minmax(390px,.95fr) minmax(540px,1.05fr);
+    gap:34px;
+    align-items:center;
+    padding-bottom:0;
+  }
+  .apostrophe-thief{
+    position:relative;
+    min-height:430px;
+    padding:24px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    color:#fff9dc;
+    border:3px solid var(--gold);
+    border-radius:8px;
+    background:
+      radial-gradient(circle at 50% 25%,rgba(255,216,117,.22),transparent 26%),
+      linear-gradient(160deg,#080616,#24164d 58%,#070513);
+    box-shadow:0 9px 0 var(--ink),var(--shadow),inset 0 0 34px rgba(102,241,224,.18);
+    text-align:center;
+  }
+  .apostrophe-thief:before{
+    content:none;
+  }
+  .thief-layout .stack{
+    gap:10px;
+  }
+  .thief-layout h2{
+    font-size:clamp(3rem,4.2vw,3.75rem);
+  }
+  .thief-layout .vn{
+    min-height:46px;
+    padding:8px 14px;
+    font-size:1.24rem;
+  }
+  .thief-img{
+    width:min(245px,72%);
+    height:auto;
+    object-fit:contain;
+    filter:drop-shadow(0 18px 18px rgba(0,0,0,.34));
+    animation:floatSlow 4.8s ease-in-out infinite;
+  }
+  .apostrophe-mark{
+    margin-top:-88px;
+    color:var(--gold);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:7rem;
+    line-height:.7;
+    font-weight:1000;
+    text-shadow:0 0 22px rgba(255,216,117,.58);
+  }
+  .thief-name{
+    color:#fff9dc;
+    font-family:var(--display-font);
+    font-size:1.9rem;
+    font-weight:900;
+    line-height:1;
+    text-transform:uppercase;
+  }
+  .stolen-bag{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+  .stolen-bag span{
+    min-width:46px;
+    padding:7px 10px;
+    border:2px solid var(--gold);
+    border-radius:999px;
+    background:rgba(255,250,240,.12);
+    color:var(--gold-2);
+    font-size:1.2rem;
+    font-weight:1000;
+  }
+  .stolen-bag span.returned{
+    background:var(--good);
+    color:var(--ink);
+    transform:translateY(-4px);
+    box-shadow:0 0 18px rgba(82,212,125,.55);
+  }
+  .repair-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(230px,1fr));
+    gap:22px;
+  }
+  .repair-card{
+    min-height:184px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .broken-word{
+    color:var(--ink);
+    font-size:2.35rem;
+    font-weight:1000;
+    line-height:1;
+  }
+  #repairFeedback{
+    margin-bottom:0;
+    font-size:1.08rem;
+  }
+  .thief-teach{
+    position:relative;
+    min-height:288px;
+    padding:18px;
+    overflow:hidden;
+    display:grid;
+    align-content:center;
+    gap:12px;
+  }
+  .thief-sentence{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--ink);
+    font-size:clamp(2rem,3.65vw,3.55rem);
+    font-weight:1000;
+    line-height:1;
+    text-align:center;
+  }
+  .thief-sentence.thief-lines{
+    min-height:138px;
+    display:grid;
+    gap:7px;
+    font-size:clamp(1.4rem,2.5vw,2.35rem);
+    line-height:1.04;
+  }
+  .thief-line{
+    min-height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .thief-line .stolen-word{
+    padding:2px 8px;
+    border-width:2px;
+  }
+  .stolen-word{
+    display:inline-block;
+    margin:0 .12em;
+    padding:4px 10px;
+    border:3px solid var(--bad);
+    border-radius:8px;
+    background:#ffe1e5;
+    color:#9d1322;
+  }
+  .short-form{display:none}
+  .apostrophe-s{
+    display:inline-block;
+    margin-left:1px;
+    color:#5c35ad;
+    text-shadow:0 0 18px rgba(102,241,224,.38);
+  }
+  .runner-thief{
+    position:absolute;
+    left:-150px;
+    bottom:10px;
+    width:118px;
+    height:auto;
+    z-index:4;
+    filter:drop-shadow(0 16px 16px rgba(5,4,15,.34));
+    pointer-events:none;
+  }
+  .thief-teach.steal .runner-thief{
+    animation:thiefRun 1.15s cubic-bezier(.18,.86,.28,1) both;
+  }
+  .thief-teach.steal .stolen-word{
+    animation:isStolen .72s ease-in forwards;
+  }
+  .thief-teach.done .full-form{display:none}
+  .thief-teach.done .short-form{
+    display:inline;
+    animation:softIn .35s ease both;
+  }
+  @keyframes thiefRun{
+    0%{transform:translateX(0) translateY(0) rotate(-8deg)}
+    58%{transform:translateX(430px) translateY(-70px) rotate(6deg)}
+    100%{transform:translateX(820px) translateY(-36px) rotate(10deg)}
+  }
+  @keyframes isStolen{
+    0%{opacity:1;transform:scale(1)}
+    72%{opacity:.35;transform:translateY(-18px) scale(.82)}
+    100%{opacity:0;transform:translateY(-28px) scale(.55)}
+  }
+  .mini-repair-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(180px,1fr));
+    gap:14px;
+  }
+  .mini-repair-row .repair-card{
+    min-height:110px;
+    padding:12px;
+  }
+  .mini-repair-row .broken-word{font-size:1.42rem}
+  .mini-repair-row .answer-btn{
+    min-height:54px;
+    padding:8px;
+    font-size:1.08rem;
+  }
+  .repair-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .builder-panel{
+    display:grid;
+    gap:16px;
+    width:min(960px,100%);
+  }
+  .build-answer{
+    min-height:92px;
+    padding:16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    justify-content:center;
+    color:var(--ink);
+    font-size:1.45rem;
+    font-weight:1000;
+  }
+  .build-answer span{
+    padding:8px 12px;
+    border:2px solid var(--ink);
+    border-radius:8px;
+    background:#fff0bf;
+  }
+  .article-board{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(260px,1fr));
+    gap:16px;
+    width:min(980px,100%);
+  }
+  .article-card{
+    min-height:132px;
+    padding:16px;
+    display:grid;
+    gap:12px;
+  }
+  .article-card .sentence-strip{
+    min-height:62px;
+    font-size:1.45rem;
+  }
+  .thief-mini{
+    display:grid;
+    grid-template-columns:74px 1fr;
+    gap:12px;
+    align-items:center;
+    padding:12px;
+    border:2px solid var(--gold);
+    border-radius:8px;
+    background:rgba(8,6,22,.68);
+    box-shadow:inset 0 0 22px rgba(102,241,224,.12);
+  }
+  .thief-mini .apostrophe-mark{
+    margin:0;
+    font-size:4.2rem;
+  }
+  .thief-mini b{
+    display:block;
+    color:var(--gold-2);
+    font-size:1.12rem;
+  }
+  .thief-mini span{
+    color:#f7edff;
+    font-size:1rem;
+    font-weight:900;
+  }
+  .type-box{
+    display:grid;
+    gap:16px;
+    width:min(700px,100%);
+  }
+  input{
+    width:100%;
+    min-height:70px;
+    padding:10px 18px;
+    color:var(--ink);
+    border:3px solid var(--ink);
+    border-radius:8px;
+    background:var(--paper);
+    box-shadow:0 7px 0 var(--ink),var(--shadow);
+    font-size:1.8rem;
+    font-weight:1000;
+    text-align:center;
+  }
+
+  .book-page{
+    max-height:70vh;
+    width:auto;
+    margin:auto;
+    border:4px solid var(--gold);
+    border-radius:8px;
+    box-shadow:var(--shadow);
+  }
+  .confetti{
+    position:fixed;
+    inset:0;
+    z-index:80;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .confetti i{
+    position:absolute;
+    top:-18px;
+    width:11px;
+    height:18px;
+    animation:fall 1.1s ease-in forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(105vh) rotate(540deg);opacity:.1}
+  }
+
+  .controls{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:50;
+    padding:16px 22px 18px;
+    background:linear-gradient(180deg,transparent,rgba(5,4,15,.92) 20%,rgba(5,4,15,.98));
+  }
+  .control-row{
+    width:min(1180px,100%);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:auto auto 1fr auto auto;
+    gap:12px;
+    align-items:center;
+  }
+  .counter{
+    justify-self:center;
+    color:var(--gold-2);
+    font-weight:1000;
+  }
+  .progress{
+    height:8px;
+    border-radius:999px;
+    overflow:hidden;
+    border:1px solid rgba(255,216,117,.52);
+    background:rgba(255,255,255,.1);
+  }
+  .progress span{
+    display:block;
+    width:0;
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--aqua),var(--gold));
+    transition:width .25s ease;
+  }
+
+  @media (max-width:980px){
+    .deck{min-height:680px}
+    .slide{padding:24px 24px 108px}
+    .hero-grid,.two-col,.practice-grid,.match-stage{grid-template-columns:1fr;gap:22px}
+    .place-grid,.cover-places,.contraction-grid{grid-template-columns:repeat(2,minmax(140px,1fr))}
+    .thief-layout{grid-template-columns:1fr;gap:22px}
+    .article-board,.translation-grid,.repair-grid{grid-template-columns:1fr}
+    .speed-card{grid-template-columns:1fr}
+    h1{font-size:4.2rem}
+    h2{font-size:3.25rem}
+    .lead{font-size:1.28rem}
+    .word-xl{font-size:3.6rem}
+    .vocab-frame{min-height:300px}
+    .rescue-card{grid-template-columns:1fr;text-align:center}
+    .rescue-card img{margin:auto}
+  }
+  @media (max-width:620px){
+    .deck{min-height:720px}
+    .slide{padding:18px 14px 106px}
+    .place-grid,.cover-places,.number-grid,.answer-grid,.contraction-grid{grid-template-columns:1fr}
+    h1{font-size:3rem}
+    h2{font-size:2.4rem}
+    .sentence-strip,.dialogue,.pattern-line{font-size:1.38rem}
+    .pattern-line{grid-template-columns:1fr}
+    .pattern-line strong{display:none}
+    .control-row{grid-template-columns:auto auto auto;justify-content:center}
+    .progress{display:none}
+    .counter{grid-column:1 / -1}
+    .nav-btn,.sound-btn,.mini-btn{min-height:44px;padding:8px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <section class="slide active" style="--slide-bg:url('assets/eu2-unit2-celestial/map-3d-celestial-town.png')" data-speak="Lesson four. Places. Where's the doctor? He's at the hospital.">
+    <div class="slide-inner hero-grid">
+      <div class="stack">
+        <span class="eyebrow">Everybody Up 2 - Unit 2 - Lesson 4</span>
+        <h1>Places</h1>
+        <p class="lead">Where's the doctor? He's at the hospital.</p>
+        <div class="button-row" style="justify-content:flex-start">
+          <button class="sound-btn" type="button" data-speak="Where's the doctor? He's at the hospital.">Listen</button>
+          <button class="mini-btn" type="button" data-speak="hospital, school, home, restaurant">Places</button>
+        </div>
+        <span class="vn block">Bài 4: Địa điểm - hỏi và trả lời ai đang ở đâu.</span>
+      </div>
+      <div class="hero-art glass">
+        <img src="assets/eu2-unit2-celestial/warrior-dancer-alpha.png" alt="Celestial guide">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/celestial-town-concept.png')" data-speak="Point to the hospital. Point to the school. Point to home. Point to the restaurant.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">Warm Up</span>
+      <h2>Place Corners</h2>
+      <div class="place-grid">
+        <button class="place-card" type="button" data-speak="hospital">
+          <img src="assets/eu2-unit2-celestial/cut-place-hospital.png" alt="hospital">
+          <b>hospital</b><span>bệnh viện</span>
+        </button>
+        <button class="place-card" type="button" data-speak="school">
+          <img src="assets/eu2-unit2-celestial/cut-place-school.png" alt="school">
+          <b>school</b><span>trường học</span>
+        </button>
+        <button class="place-card" type="button" data-speak="home">
+          <img src="assets/eu2-unit2-celestial/cut-place-home.png" alt="home">
+          <b>home</b><span>nhà</span>
+        </button>
+        <button class="place-card" type="button" data-speak="restaurant">
+          <img src="assets/eu2-unit2-celestial/cut-place-restaurant.png" alt="restaurant">
+          <b>restaurant</b><span>nhà hàng</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/celestial-town-concept.png')" data-speak="New words. Hospital. School. Home. Restaurant.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">New Words</span>
+      <h2>Vocabulary Meaning</h2>
+      <div class="translation-grid">
+        <div class="translation-card paper">
+          <img src="assets/eu2-unit2-celestial/cut-place-hospital.png" alt="hospital">
+          <div><b>hospital</b><span>bệnh viện</span></div>
+        </div>
+        <div class="translation-card paper">
+          <img src="assets/eu2-unit2-celestial/cut-place-school.png" alt="school">
+          <div><b>school</b><span>trường học</span></div>
+        </div>
+        <div class="translation-card paper">
+          <img src="assets/eu2-unit2-celestial/cut-place-home.png" alt="home">
+          <div><b>home</b><span>nhà</span></div>
+        </div>
+        <div class="translation-card paper">
+          <img src="assets/eu2-unit2-celestial/cut-place-restaurant.png" alt="restaurant">
+          <div><b>restaurant</b><span>nhà hàng</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/interior-3d-hospital.png')" data-speak="hospital. The doctor is at the hospital.">
+    <div class="slide-inner two-col">
+      <div class="stack">
+        <span class="eyebrow">Vocabulary 1</span>
+        <div class="word-xl">hospital</div>
+        <p class="lead">The doctor is at the hospital.</p>
+        <span class="vn block">hospital = bệnh viện</span>
+        <button class="sound-btn" type="button" data-speak="hospital. The doctor is at the hospital.">Listen</button>
+      </div>
+      <div class="vocab-frame paper hospital-showcase">
+        <img class="equipment-cluster equipment-left" src="assets/eu2-unit2-celestial/hospital-equipment-cluster.png" alt="floating hospital equipment">
+        <img class="equipment-cluster equipment-right" src="assets/eu2-unit2-celestial/hospital-equipment-cluster.png" alt="floating hospital equipment">
+        <img class="place-main" src="assets/eu2-unit2-celestial/cut-place-hospital.png" alt="hospital">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/interior-3d-hospital.png')" data-speak="Where's the doctor? He's at the hospital.">
+    <div class="slide-inner two-col">
+      <div class="doctor-teach-stage paper">
+        <img class="doctor-png" src="assets/eu2-unit2-celestial/cut-job-doctor.png" alt="doctor">
+        <img class="place-png" src="assets/eu2-unit2-celestial/cut-place-hospital.png" alt="hospital">
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Doctor Fly-In</span>
+        <h2>Doctor</h2>
+        <p class="lead">Where's the doctor?</p>
+        <div class="sentence-strip">He's at the hospital.</div>
+        <span class="vn block">Bác sĩ ở đâu? Anh ấy đang ở bệnh viện.</span>
+        <div class="button-row" style="justify-content:flex-start">
+          <button class="sound-btn" type="button" data-speak="Where's the doctor? He's at the hospital.">Listen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/interior-3d-school.png')" data-speak="school. The teacher is at school.">
+    <div class="slide-inner two-col">
+      <div class="stack">
+        <span class="eyebrow">Vocabulary 2</span>
+        <div class="word-xl">school</div>
+        <p class="lead">The teacher is at school.</p>
+        <span class="vn block">school = trường học</span>
+        <button class="sound-btn" type="button" data-speak="school. The teacher is at school.">Listen</button>
+      </div>
+      <div class="vocab-frame paper school-showcase">
+        <img class="equipment-cluster equipment-left" src="assets/eu2-unit2-celestial/school-equipment-cluster.png" alt="floating school objects">
+        <img class="equipment-cluster equipment-right" src="assets/eu2-unit2-celestial/school-equipment-cluster.png" alt="floating school objects">
+        <img class="place-main" src="assets/eu2-unit2-celestial/cut-place-school.png" alt="school">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/interior-3d-home.png')" data-speak="home. The student is at home.">
+    <div class="slide-inner two-col">
+      <div class="stack">
+        <span class="eyebrow">Vocabulary 3</span>
+        <div class="word-xl">home</div>
+        <p class="lead">The student is at home.</p>
+        <span class="vn block">home = nhà</span>
+        <button class="sound-btn" type="button" data-speak="home. The student is at home.">Listen</button>
+      </div>
+      <div class="vocab-frame paper">
+        <img src="assets/eu2-unit2-celestial/cut-place-home.png" alt="home">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/interior-3d-restaurant.png')" data-speak="restaurant. The cook is at the restaurant.">
+    <div class="slide-inner two-col">
+      <div class="stack">
+        <span class="eyebrow">Vocabulary 4</span>
+        <div class="word-xl">restaurant</div>
+        <p class="lead">The cook is at the restaurant.</p>
+        <span class="vn block">restaurant = nhà hàng</span>
+        <button class="sound-btn" type="button" data-speak="restaurant. The cook is at the restaurant.">Listen</button>
+      </div>
+      <div class="vocab-frame paper">
+        <img src="assets/eu2-unit2-celestial/cut-place-restaurant.png" alt="restaurant">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/interior-3d-school.png')" data-speak="Teacher mistake. Is this a restaurant? No. It's a school.">
+    <div class="slide-inner practice-grid">
+      <div class="vocab-frame paper">
+        <img src="assets/eu2-unit2-celestial/cut-place-school.png" alt="school">
+      </div>
+      <div class="stack" data-answer-scope>
+        <span class="eyebrow">Teacher Mistake</span>
+        <h2>restaurant?</h2>
+        <p class="lead">Is this a restaurant?</p>
+        <div class="answer-grid">
+          <button class="answer-btn" type="button" data-correct="false" data-bad="Wrong. This is a school.">Yes. Restaurant.</button>
+          <button class="answer-btn" type="button" data-correct="true" data-good="Correct. It is a school.">No. School.</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/map-3d-celestial-town.png')" data-speak="Where's the doctor? He's at the hospital. Where's the teacher? She's at school.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">Grammar Build</span>
+      <h2>Where's the doctor?</h2>
+      <div class="pattern-box paper">
+        <div class="pattern-line"><span>Where's the <b>doctor</b>?</span><strong>+</strong><span><b>He's</b> at the hospital.</span></div>
+        <div class="pattern-line"><span>Where's the <b>teacher</b>?</span><strong>+</strong><span><b>She's</b> at school.</span></div>
+      </div>
+      <div class="grammar-note paper">
+        <div><strong>Where's the doctor?</strong> = Bác sĩ ở đâu?</div>
+        <div><strong>He's / She's at ...</strong> = Anh ấy / Cô ấy đang ở ...</div>
+        <div><strong>at school / at home</strong> không dùng <strong>the</strong>. Dùng <strong>at the hospital / at the restaurant</strong>.</div>
+      </div>
+      <div class="button-row">
+        <button class="sound-btn" type="button" data-speak="Where's the doctor? He's at the hospital.">Doctor</button>
+        <button class="sound-btn" type="button" data-speak="Where's the teacher? She's at school.">Teacher</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/hero-background-clean.png')" data-speak="He or she. Where's the nurse? She's at the hospital.">
+    <div class="slide-inner practice-grid">
+      <div class="paper stack">
+        <span class="eyebrow">He / She Switch</span>
+        <div class="sentence-card">
+          <img src="assets/eu2-unit2-celestial/cut-job-nurse.png" alt="nurse">
+          <strong>Where's the nurse?</strong>
+        </div>
+        <div class="answer-grid">
+          <button class="answer-btn" type="button" data-correct="false">He's at the hospital.</button>
+          <button class="answer-btn" type="button" data-correct="true">She's at the hospital.</button>
+        </div>
+        <div class="feedback dark" aria-live="polite"></div>
+      </div>
+      <div class="place-grid" style="grid-template-columns:repeat(2,minmax(150px,1fr))">
+        <div class="job-card">
+          <img src="assets/eu2-unit2-celestial/cut-job-doctor.png" alt="doctor">
+          <b>doctor</b><span>he</span>
+        </div>
+        <div class="job-card">
+          <img src="assets/eu2-unit2-celestial/cut-job-teacher.png" alt="teacher">
+          <b>teacher</b><span>she</span>
+        </div>
+        <div class="job-card">
+          <img src="assets/eu2-unit2-celestial/cut-job-student.png" alt="student">
+          <b>student</b><span>he</span>
+        </div>
+        <div class="job-card">
+          <img src="assets/eu2-unit2-celestial/cut-job-cook.png" alt="cook">
+          <b>cook</b><span>she</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/celestial-town-concept.png')" data-speak="Where is becomes where's. He is becomes he's. She is becomes she's.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">Contraction Clap</span>
+      <h2>Two Claps, One Clap</h2>
+      <div class="contraction-grid">
+        <button class="clap-card paper" type="button" data-speak="Where is. Where's.">
+          <small>Where is</small>
+          <b>Where's</b>
+          <small>Where is = Where's</small>
+        </button>
+        <button class="clap-card paper" type="button" data-speak="He is. He's.">
+          <small>He is</small>
+          <b>He's</b>
+          <small>He is = He's</small>
+        </button>
+        <button class="clap-card paper" type="button" data-speak="She is. She's.">
+          <small>She is</small>
+          <b>She's</b>
+          <small>She is = She's</small>
+        </button>
+      </div>
+      <span class="vn block">Dấu apostrophe (') thay cho chữ bị rút gọn: Where is -> Where's, He is -> He's, She is -> She's.</span>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/hero-background-clean.png')" data-speak="Apostrophe Thief. Where is becomes where's.">
+    <div class="slide-inner thief-layout">
+      <div class="apostrophe-thief">
+        <img class="thief-img" src="assets/eu2-unit2-celestial/apostrophe-thief.png" alt="apostrophe thief">
+        <div class="thief-name">Apostrophe Thief</div>
+        <p class="small-note">First, he steals <b>is</b> from <b>Where is</b>.</p>
+        <div class="stolen-bag" aria-label="stolen apostrophes">
+          <span>'s</span>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Interactive Grammar</span>
+        <h2>Steal Where is</h2>
+        <div class="thief-teach paper" data-thief-teach data-thief-feedback="Where is -> Where's. Say: Where's the doctor?" data-thief-speech="Where is becomes Where's. Where's the doctor?">
+          <div class="thief-sentence">
+            <span class="full-form">Where <span class="stolen-word">is</span> the doctor?</span>
+            <span class="short-form">Where<span class="apostrophe-s">'s</span> the doctor?</span>
+          </div>
+          <img class="runner-thief" src="assets/eu2-unit2-celestial/apostrophe-thief.png" alt="apostrophe thief running">
+          <div class="button-row">
+            <button class="mini-btn" type="button" data-thief-steal>Steal is</button>
+            <button class="mini-btn" type="button" data-thief-reset>Reset</button>
+          </div>
+          <div class="feedback dark" data-thief-feedback-box aria-live="polite"></div>
+        </div>
+        <span class="vn block">Where is -> Where's: thief cướp chữ is và thay bằng 's.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/hero-background-clean.png')" data-speak="Apostrophe Thief. He is becomes he's.">
+    <div class="slide-inner thief-layout">
+      <div class="apostrophe-thief">
+        <img class="thief-img" src="assets/eu2-unit2-celestial/apostrophe-thief.png" alt="apostrophe thief">
+        <div class="thief-name">Apostrophe Thief</div>
+        <p class="small-note">Next, he steals <b>is</b> from <b>He is</b>.</p>
+        <div class="stolen-bag" aria-label="stolen apostrophes">
+          <span>'s</span>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Interactive Grammar</span>
+        <h2>Steal He is</h2>
+        <div class="thief-teach paper" data-thief-teach data-thief-feedback="He is -> He's. Say: He's at the hospital." data-thief-speech="He is becomes He's. He's at the hospital.">
+          <div class="thief-sentence">
+            <span class="full-form">He <span class="stolen-word">is</span> at the hospital.</span>
+            <span class="short-form">He<span class="apostrophe-s">'s</span> at the hospital.</span>
+          </div>
+          <img class="runner-thief" src="assets/eu2-unit2-celestial/apostrophe-thief.png" alt="apostrophe thief running">
+          <div class="button-row">
+            <button class="mini-btn" type="button" data-thief-steal>Steal is</button>
+            <button class="mini-btn" type="button" data-thief-reset>Reset</button>
+          </div>
+          <div class="feedback dark" data-thief-feedback-box aria-live="polite"></div>
+        </div>
+        <span class="vn block">He is -> He's: thief cướp chữ is và thay bằng 's.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/hero-background-clean.png')" data-speak="Apostrophe Thief. She is becomes she's.">
+    <div class="slide-inner thief-layout">
+      <div class="apostrophe-thief">
+        <img class="thief-img" src="assets/eu2-unit2-celestial/apostrophe-thief.png" alt="apostrophe thief">
+        <div class="thief-name">Apostrophe Thief</div>
+        <p class="small-note">Then, he steals <b>is</b> from <b>She is</b>.</p>
+        <div class="stolen-bag" aria-label="stolen apostrophes">
+          <span>'s</span>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Interactive Grammar</span>
+        <h2>Steal She is</h2>
+        <div class="thief-teach paper" data-thief-teach data-thief-feedback="She is -> She's. Say: She's at school." data-thief-speech="She is becomes She's. She's at school.">
+          <div class="thief-sentence">
+            <span class="full-form">She <span class="stolen-word">is</span> at school.</span>
+            <span class="short-form">She<span class="apostrophe-s">'s</span> at school.</span>
+          </div>
+          <img class="runner-thief" src="assets/eu2-unit2-celestial/apostrophe-thief.png" alt="apostrophe thief running">
+          <div class="button-row">
+            <button class="mini-btn" type="button" data-thief-steal>Steal is</button>
+            <button class="mini-btn" type="button" data-thief-reset>Reset</button>
+          </div>
+          <div class="feedback dark" data-thief-feedback-box aria-live="polite"></div>
+        </div>
+        <span class="vn block">She is -> She's: thief cướp chữ is và thay bằng 's.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/hero-background-clean.png')" data-speak="Apostrophe repair race. Choose the word with the apostrophe.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">Interactive Practice</span>
+      <h2>Repair Race</h2>
+      <div class="race-panel paper" id="contractRace">
+        <div class="race-top">
+          <div class="rescue-dots" id="contractDots" aria-hidden="true"></div>
+          <button class="mini-btn" type="button" id="contractRestart">Restart</button>
+        </div>
+        <div class="race-prompt" id="contractPrompt">Where is?</div>
+        <div class="answer-grid race-options" id="contractOptions"></div>
+        <div class="feedback dark" id="contractFeedback" aria-live="polite"></div>
+      </div>
+      <span class="vn block">Sửa câu bị mất dấu apostrophe: Where's, He's, She's, I'm.</span>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/celestial-town-concept.png')" data-speak="At or at the. He's at the hospital. She's at school. He's at home. She's at the restaurant.">
+    <div class="slide-inner center-stack" id="articlePracticeSlide">
+      <span class="eyebrow">Grammar Practice</span>
+      <h2>at or at the?</h2>
+      <div class="article-board">
+        <div class="article-card paper">
+          <div class="sentence-strip">He's ___ hospital.</div>
+          <div class="answer-grid">
+            <button class="answer-btn" type="button" data-correct="false">at hospital</button>
+            <button class="answer-btn" type="button" data-correct="true">at the hospital</button>
+          </div>
+        </div>
+        <div class="article-card paper">
+          <div class="sentence-strip">She's ___ school.</div>
+          <div class="answer-grid">
+            <button class="answer-btn" type="button" data-correct="true">at school</button>
+            <button class="answer-btn" type="button" data-correct="false">at the school</button>
+          </div>
+        </div>
+        <div class="article-card paper">
+          <div class="sentence-strip">He's ___ home.</div>
+          <div class="answer-grid">
+            <button class="answer-btn" type="button" data-correct="true">at home</button>
+            <button class="answer-btn" type="button" data-correct="false">at the home</button>
+          </div>
+        </div>
+        <div class="article-card paper">
+          <div class="sentence-strip">She's ___ restaurant.</div>
+          <div class="answer-grid">
+            <button class="answer-btn" type="button" data-correct="false">at restaurant</button>
+            <button class="answer-btn" type="button" data-correct="true">at the restaurant</button>
+          </div>
+        </div>
+      </div>
+      <div class="button-row">
+        <button class="mini-btn" type="button" id="resetArticlePractice">Reset Practice</button>
+      </div>
+      <div class="feedback" id="articleFeedback" aria-live="polite"></div>
+      <span class="vn block">Ghi nhớ: at school, at home; at the hospital, at the restaurant.</span>
+    </div>
+  </section>
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/map-3d-celestial-town.png')" data-speak="Speed round. Choose the correct answer. Where's the doctor? He's at the hospital.">
+    <div class="slide-inner practice-grid">
+      <div class="stack">
+        <span class="eyebrow">Interactive Practice</span>
+        <h2>Speed Round</h2>
+        <p class="lead">Look at the job. Choose the full answer. Try again if it is wrong.</p>
+        <div class="rescue-dots" id="speedDots" aria-hidden="true"></div>
+        <button class="mini-btn" type="button" id="speedRestart">Restart</button>
+        <span class="vn block">Nhìn nghề nghiệp và chọn câu trả lời đầy đủ.</span>
+      </div>
+      <div class="speed-panel paper" id="speedPanel"></div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/map-3d-celestial-town.png')" data-speak="Job rescue. Where's the doctor? He's at the hospital.">
+    <div class="slide-inner two-col">
+      <div class="stack">
+        <span class="eyebrow">Game</span>
+        <h2>Job Rescue</h2>
+        <p class="lead">Ask the question. Choose the place. Say the full answer.</p>
+        <div class="rescue-dots" id="rescueDots" aria-hidden="true"></div>
+      </div>
+      <div class="rescue-panel" id="rescuePanel"></div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/hero-background-clean.png')" data-speak="Where's the cook? She's at the restaurant. Where's the student? He's at home.">
+    <div class="slide-inner practice-grid">
+      <div class="dialogue-row">
+        <div class="dialogue ask">Where's the cook?</div>
+        <div class="dialogue answer">She's at the restaurant.</div>
+        <div class="dialogue ask">Where's the student?</div>
+        <div class="dialogue answer">He's at home.</div>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Ask And Answer</span>
+        <h2>Partner Practice</h2>
+        <div class="word-bank">
+          <button class="word-chip" type="button" data-speak="Where's the doctor? He's at the hospital.">doctor</button>
+          <button class="word-chip" type="button" data-speak="Where's the teacher? She's at school.">teacher</button>
+          <button class="word-chip" type="button" data-speak="Where's the cook? She's at the restaurant.">cook</button>
+          <button class="word-chip" type="button" data-speak="Where's the student? He's at home.">student</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/celestial-town-concept.png')" data-speak="Listen and number. One. Where's the firefighter? She's at the hospital. Two. Where's the police officer? He's at the restaurant. Three. Where's the student? She's at home. Four. Where's the pilot? He's at school.">
+    <div class="slide-inner practice-grid">
+      <div class="stack">
+        <span class="eyebrow">Listen And Number</span>
+        <h2>Tap In Order</h2>
+        <p class="lead">1 firefighter. 2 police officer. 3 student. 4 pilot.</p>
+        <div class="button-row" style="justify-content:flex-start">
+          <button class="sound-btn" type="button" data-speak="One. Where's the firefighter? She's at the hospital. Two. Where's the police officer? He's at the restaurant. Three. Where's the student? She's at home. Four. Where's the pilot? He's at school.">Read All</button>
+          <button class="mini-btn" type="button" id="resetListen">Reset</button>
+        </div>
+        <div class="thief-mini">
+          <div class="apostrophe-mark">'</div>
+          <div><b>Apostrophe Thief Check</b><span>Say the full sentence with Where's, He's, or She's after you tap.</span></div>
+        </div>
+        <div class="feedback" id="listenFeedback" aria-live="polite"></div>
+      </div>
+      <div class="number-grid" id="listenGrid">
+        <button class="number-card" type="button" data-listen-card="firefighter">
+          <span class="number-badge"></span>
+          <div class="number-art">
+            <img class="mini-equipment" src="assets/eu2-unit2-celestial/hospital-equipment-cluster.png" alt="hospital equipment">
+            <img class="job-figure" src="assets/eu2-unit2-celestial/cut-job-firefighter.png" alt="firefighter">
+            <img class="place-badge" src="assets/eu2-unit2-celestial/cut-place-hospital.png" alt="hospital">
+          </div>
+          <b>firefighter at the hospital</b>
+        </button>
+        <button class="number-card" type="button" data-listen-card="police">
+          <span class="number-badge"></span>
+          <div class="number-art">
+            <img class="job-figure" src="assets/eu2-unit2-celestial/cut-job-police.png" alt="police officer">
+            <img class="place-badge" src="assets/eu2-unit2-celestial/cut-place-restaurant.png" alt="restaurant">
+          </div>
+          <b>police officer at the restaurant</b>
+        </button>
+        <button class="number-card" type="button" data-listen-card="student">
+          <span class="number-badge"></span>
+          <div class="number-art">
+            <img class="job-figure" src="assets/eu2-unit2-celestial/cut-job-student.png" alt="student">
+            <img class="place-badge" src="assets/eu2-unit2-celestial/cut-place-home.png" alt="home">
+          </div>
+          <b>student at home</b>
+        </button>
+        <button class="number-card" type="button" data-listen-card="pilot">
+          <span class="number-badge"></span>
+          <div class="number-art">
+            <img class="mini-equipment" src="assets/eu2-unit2-celestial/school-equipment-cluster.png" alt="school objects">
+            <img class="job-figure" src="assets/eu2-unit2-celestial/cut-job-pilot.png" alt="pilot">
+            <img class="place-badge" src="assets/eu2-unit2-celestial/cut-place-school.png" alt="school">
+          </div>
+          <b>pilot at school</b>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/interior-3d-school.png')" data-speak="Where are you? I'm at school. Where are you? I'm at home.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">Communication</span>
+      <h2>Where are you?</h2>
+      <div class="pattern-box paper" style="width:min(900px,100%)">
+        <div class="pattern-line"><span>Where are you?</span><strong>+</strong><span>I'm at school.</span></div>
+        <div class="pattern-line"><span>Where are you?</span><strong>+</strong><span>I'm at home.</span></div>
+      </div>
+      <span class="vn block">Where are you? = Bạn đang ở đâu? / I'm at ... = Mình đang ở ...</span>
+      <div class="button-row">
+        <button class="sound-btn" type="button" data-speak="Where are you? I'm at school.">school</button>
+        <button class="sound-btn" type="button" data-speak="Where are you? I'm at home.">home</button>
+        <button class="sound-btn" type="button" data-speak="Where are you? I'm at the restaurant.">restaurant</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/map-3d-celestial-town.png')" data-speak="Build the sentence. Where's the cook? She's at the restaurant.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">Interactive Game</span>
+      <h2>Sentence Builder</h2>
+      <div class="builder-panel paper" data-builder-answer="Where's the cook? She's at the restaurant.">
+        <div class="sentence-strip">Build: Where's the cook? She's at the restaurant.</div>
+        <div class="build-answer" id="buildAnswer" aria-live="polite"></div>
+        <div class="word-bank" id="builderBank">
+          <button class="word-chip" type="button" data-build-word="She's">She's</button>
+          <button class="word-chip" type="button" data-build-word="the">the</button>
+          <button class="word-chip" type="button" data-build-word="restaurant.">restaurant.</button>
+          <button class="word-chip" type="button" data-build-word="Where's">Where's</button>
+          <button class="word-chip" type="button" data-build-word="cook?">cook?</button>
+          <button class="word-chip" type="button" data-build-word="at">at</button>
+          <button class="word-chip" type="button" data-build-word="the">the</button>
+        </div>
+        <div class="button-row">
+          <button class="sound-btn" type="button" data-speak="Where's the cook? She's at the restaurant.">Listen</button>
+          <button class="mini-btn" type="button" id="undoBuilder">Undo</button>
+          <button class="mini-btn" type="button" id="checkBuilder">Check</button>
+          <button class="mini-btn" type="button" id="resetBuilder">Reset</button>
+        </div>
+        <div class="feedback dark" id="builderFeedback" aria-live="polite"></div>
+      </div>
+      <span class="vn block">Sắp xếp câu: Đầu tiên hỏi Where's..., sau đó trả lời She's at...</span>
+    </div>
+  </section>
+
+  <section class="slide clean-bg" style="--slide-bg:url('assets/eu2-unit2-celestial/map-3d-celestial-town.png')" data-speak="Exit ticket. Where's the doctor? He's at the hospital.">
+    <div class="slide-inner center-stack">
+      <span class="eyebrow">Exit Ticket</span>
+      <h2>Finish The Answer</h2>
+      <div class="type-box">
+        <div class="sentence-strip">Where's the doctor? He's at the ________.</div>
+        <span class="vn block">Bác sĩ ở đâu? Anh ấy đang ở bệnh viện.</span>
+        <input id="exitInput" type="text" autocomplete="off" data-answer="hospital" aria-label="Type the missing place">
+        <div class="button-row">
+          <button class="sound-btn" type="button" data-speak="Where's the doctor? He's at the hospital.">Listen</button>
+          <button class="mini-btn" type="button" id="checkExit">Check</button>
+        </div>
+        <div class="feedback" id="exitFeedback" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="controls" aria-label="Slideshow controls">
+  <div class="control-row">
+    <button class="nav-btn" type="button" id="prevBtn">Back</button>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="counter" id="counter">1 / 24</div>
+    <button class="nav-btn" type="button" id="nextBtn">Next</button>
+  </div>
+</div>
+
+<script>
+const $=(selector,root=document)=>root.querySelector(selector);
+const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
+const slides=$$(".slide");
+const prevBtn=$("#prevBtn");
+const nextBtn=$("#nextBtn");
+const counter=$("#counter");
+const progressBar=$("#progressBar");
+let current=0;
+function speak(){
+  // Audio removed for the public GitHub version.
+}
+function normalize(value){
+  return String(value).toLowerCase().replace(/[?.!]/g,"").replace(/\s+/g," ").trim();
+}
+function celebrate(){
+  const wrap=document.createElement("div");
+  wrap.className="confetti";
+  const colors=["#ffd875","#66f1e0","#ff8fb7","#76a9ff","#52d47d","#fffaf0"];
+  for(let i=0;i<28;i++){
+    const bit=document.createElement("i");
+    bit.style.left=Math.random()*100+"%";
+    bit.style.background=colors[i%colors.length];
+    bit.style.animationDelay=Math.random()*.25+"s";
+    wrap.appendChild(bit);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(),1200);
+}
+function setFeedback(scope,ok,goodText="Correct!",badText="Wrong. Try again."){
+  const slide=scope?.closest?scope.closest(".slide"):null;
+  const fb=(scope&&$(".feedback",scope))||(slide&&$(".feedback",slide));
+  if(fb)fb.textContent=ok?goodText:badText;
+  if(ok)celebrate();
+}
+function getAnswerScope(answer){
+  return answer.closest("[data-answer-scope]")||
+    answer.closest(".article-card")||
+    answer.closest(".paper")||
+    answer.closest(".slide");
+}
+function resetAnswerButtons(root){
+  if(!root)return;
+  $$(".answer-btn[data-correct]",root).forEach(btn=>{
+    btn.disabled=false;
+    btn.classList.remove("correct","wrong");
+  });
+  $$(".feedback",root).forEach(fb=>fb.textContent="");
+}
+function updateNav(){
+  slides.forEach((slide,index)=>slide.classList.toggle("active",index===current));
+  counter.textContent=`${current+1} / ${slides.length}`;
+  progressBar.style.width=`${((current+1)/slides.length)*100}%`;
+  prevBtn.disabled=current===0;
+  nextBtn.disabled=current===slides.length-1;
+}
+function go(delta){
+  current=Math.max(0,Math.min(slides.length-1,current+delta));
+  updateNav();
+}
+
+const rescueRounds=[
+  {job:"doctor",pronoun:"He's",place:"hospital",article:"the hospital",img:"cut-job-doctor.png"},
+  {job:"teacher",pronoun:"She's",place:"school",article:"school",img:"cut-job-teacher.png"},
+  {job:"student",pronoun:"He's",place:"home",article:"home",img:"cut-job-student.png"},
+  {job:"cook",pronoun:"She's",place:"restaurant",article:"the restaurant",img:"cut-job-cook.png"}
+];
+let rescueIndex=0;
+function renderRescue(){
+  const panel=$("#rescuePanel");
+  const dots=$("#rescueDots");
+  if(!panel||!dots)return;
+  dots.innerHTML=rescueRounds.map((_,index)=>`<span class="rescue-dot ${index<rescueIndex?"done":index===rescueIndex?"now":""}"></span>`).join("");
+  const round=rescueRounds[rescueIndex];
+  if(!round){
+    panel.innerHTML=`<div class="paper center-stack"><h3>Route complete</h3><p class="small-note" style="color:var(--ink);text-shadow:none">All jobs reached the right places.</p><button class="mini-btn" type="button" id="restartRescue">Play Again</button></div>`;
+    $("#restartRescue").addEventListener("click",()=>{rescueIndex=0;renderRescue();});
+    return;
+  }
+  const places=[
+    {key:"hospital",label:"at the hospital",img:"cut-place-hospital.png"},
+    {key:"school",label:"at school",img:"cut-place-school.png"},
+    {key:"home",label:"at home",img:"cut-place-home.png"},
+    {key:"restaurant",label:"at the restaurant",img:"cut-place-restaurant.png"}
+  ];
+  panel.innerHTML=`
+    <div class="rescue-card paper">
+      <img src="assets/eu2-unit2-celestial/${round.img}" alt="${round.job}">
+      <div class="rescue-question">
+        <h3>Where's the ${round.job}?</h3>
+        <div class="answer-grid">
+          ${places.map(place=>`
+            <button class="answer-btn" type="button" data-rescue-choice="${place.key}" data-correct="${place.key===round.place}">
+              <img src="assets/eu2-unit2-celestial/${place.img}" alt="${place.key}">
+              <span>${place.label}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback dark" aria-live="polite"></div>
+      </div>
+    </div>`;
+}
+
+const contractRounds=[
+  {prompt:"Wheres the doctor?",answer:"Where's",options:["Where's","Wheres"],speak:"Where's the doctor?"},
+  {prompt:"Hes at school.",answer:"He's",options:["He's","Hes"],speak:"He's at school."},
+  {prompt:"Shes at home.",answer:"She's",options:["Shes","She's"],speak:"She's at home."},
+  {prompt:"Im at the restaurant.",answer:"I'm",options:["I'm","Im"],speak:"I'm at the restaurant."},
+  {prompt:"Where is the teacher?",answer:"Where's",options:["Where's","Wheres"],speak:"Where's the teacher?"},
+  {prompt:"She is at school.",answer:"She's",options:["She's","Shes"],speak:"She's at school."}
+];
+let contractIndex=0;
+function renderContractRace(){
+  const dots=$("#contractDots");
+  const prompt=$("#contractPrompt");
+  const options=$("#contractOptions");
+  const feedback=$("#contractFeedback");
+  if(!dots||!prompt||!options||!feedback)return;
+  dots.innerHTML=contractRounds.map((_,index)=>`<span class="rescue-dot ${index<contractIndex?"done":index===contractIndex?"now":""}"></span>`).join("");
+  const round=contractRounds[contractIndex];
+  if(!round){
+    prompt.textContent="All apostrophes are back!";
+    options.innerHTML="";
+    feedback.textContent="Great repair work. Moving to the next slide.";
+    celebrate();
+    return;
+  }
+  prompt.textContent=round.prompt;
+  options.innerHTML=round.options.map(option=>`
+    <button class="answer-btn" type="button" data-contract-choice="${option}" data-correct="${option===round.answer}">
+      ${option}
+    </button>
+  `).join("");
+  feedback.textContent=`Round ${contractIndex+1} / ${contractRounds.length}`;
+}
+
+const speedRounds=[
+  {job:"doctor",img:"cut-job-doctor.png",question:"Where's the doctor?",answer:"He's at the hospital.",options:["He's at the hospital.","She's at school.","He's at home.","She's at the restaurant."]},
+  {job:"teacher",img:"cut-job-teacher.png",question:"Where's the teacher?",answer:"She's at school.",options:["He's at school.","She's at school.","She's at the hospital.","He's at home."]},
+  {job:"student",img:"cut-job-student.png",question:"Where's the student?",answer:"He's at home.",options:["He's at home.","She's at the restaurant.","He's at the hospital.","She's at school."]},
+  {job:"cook",img:"cut-job-cook.png",question:"Where's the cook?",answer:"She's at the restaurant.",options:["She's at the restaurant.","He's at school.","She's at home.","He's at the hospital."]},
+  {job:"nurse",img:"cut-job-nurse.png",question:"Where's the nurse?",answer:"She's at the hospital.",options:["He's at the hospital.","She's at the hospital.","She's at school.","He's at home."]},
+  {job:"pilot",img:"cut-job-pilot.png",question:"Where's the pilot?",answer:"He's at school.",options:["He's at school.","She's at home.","He's at the restaurant.","She's at the hospital."]}
+];
+let speedIndex=0;
+function renderSpeedRound(){
+  const panel=$("#speedPanel");
+  const dots=$("#speedDots");
+  if(!panel||!dots)return;
+  dots.innerHTML=speedRounds.map((_,index)=>`<span class="rescue-dot ${index<speedIndex?"done":index===speedIndex?"now":""}"></span>`).join("");
+  const round=speedRounds[speedIndex];
+  if(!round){
+    panel.innerHTML=`<div class="center-stack"><h3>Speed round complete</h3><p class="small-note" style="color:var(--ink);text-shadow:none">All answers are smooth.</p></div>`;
+    celebrate();
+    return;
+  }
+  panel.innerHTML=`
+    <div class="speed-card">
+      <div class="speed-visual"><img src="assets/eu2-unit2-celestial/${round.img}" alt="${round.job}"></div>
+      <div class="speed-question">
+        <h3>${round.question}</h3>
+        <div class="answer-grid">
+          ${round.options.map(option=>`
+            <button class="answer-btn" type="button" data-speed-choice="${option}" data-correct="${option===round.answer}">
+              ${option}
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback dark" aria-live="polite">Round ${speedIndex+1} / ${speedRounds.length}</div>
+      </div>
+    </div>`;
+}
+
+const listenOrder=["firefighter","police","student","pilot"];
+let listenStep=0;
+const buildHistory=[];
+function resetListen(){
+  listenStep=0;
+  $$(".number-card").forEach(card=>{
+    card.disabled=false;
+    card.classList.remove("correct","wrong");
+    $(".number-badge",card).textContent="";
+  });
+  const fb=$("#listenFeedback");
+  if(fb)fb.textContent="";
+}
+
+function updateStolenBag(root=document){
+  const slide=root.closest?.(".slide")||root;
+  $$(".thief-layout",slide).forEach(layout=>{
+    const thiefTeach=$("[data-thief-teach]",layout);
+    const returned=thiefTeach?.classList.contains("done");
+    $$(".stolen-bag span",layout).forEach((token,index)=>token.classList.toggle("returned",returned&&index<1));
+  });
+}
+
+const thiefTeachTimers=new WeakMap();
+function getThiefParts(trigger){
+  const slide=trigger.closest(".slide");
+  return {
+    slide,
+    thiefTeach:$("[data-thief-teach]",slide),
+    feedback:$("[data-thief-feedback-box]",slide),
+    stealBtn:$("[data-thief-steal]",slide)
+  };
+}
+
+function resetThiefTeach(trigger){
+  const {slide,thiefTeach,feedback,stealBtn}=getThiefParts(trigger);
+  if(!thiefTeach)return;
+  clearTimeout(thiefTeachTimers.get(thiefTeach));
+  thiefTeach.classList.remove("steal","done");
+  if(stealBtn)stealBtn.disabled=false;
+  if(feedback)feedback.textContent="";
+  updateStolenBag(slide);
+}
+
+function runThiefTeach(trigger){
+  const {slide,thiefTeach,feedback,stealBtn}=getThiefParts(trigger);
+  if(!thiefTeach)return;
+  clearTimeout(thiefTeachTimers.get(thiefTeach));
+  thiefTeach.classList.remove("steal","done");
+  void thiefTeach.offsetWidth;
+  thiefTeach.classList.add("steal");
+  if(stealBtn)stealBtn.disabled=true;
+  if(feedback)feedback.textContent="The thief is stealing is...";
+  updateStolenBag(slide);
+  const timer=setTimeout(()=>{
+    thiefTeach.classList.add("done");
+    if(feedback)feedback.textContent=thiefTeach.dataset.thiefFeedback||"Now say the short form.";
+    if(stealBtn)stealBtn.disabled=false;
+    updateStolenBag(slide);
+    speak(thiefTeach.dataset.thiefSpeech||"");
+  },1050);
+  thiefTeachTimers.set(thiefTeach,timer);
+}
+
+document.addEventListener("click",event=>{
+  const repairBtn=event.target.closest("[data-repair]");
+  if(repairBtn){
+    const card=repairBtn.closest("[data-repair-card]");
+    const ok=repairBtn.dataset.correct==="true";
+    repairBtn.classList.add(ok?"correct":"wrong");
+    if(ok){
+      card.dataset.repaired="true";
+      card.querySelectorAll("[data-repair]").forEach(btn=>btn.disabled=true);
+      speak(repairBtn.dataset.repair);
+    }else{
+      repairBtn.disabled=true;
+    }
+    const total=$$("[data-repair-card]").length;
+    const fixed=$$("[data-repair-card][data-repaired='true']").length;
+    updateStolenBag();
+    const fb=$("#repairFeedback");
+    if(fb)fb.textContent=fixed===total?"All apostrophes are back.":ok?`Fixed ${fixed} / ${total}.`:"The thief still has that one.";
+    if(fixed===total)celebrate();
+    return;
+  }
+
+  const buildChip=event.target.closest("[data-build-word]");
+  if(buildChip){
+    const answer=$("#buildAnswer");
+    buildChip.classList.add("used");
+    buildChip.disabled=true;
+    buildHistory.push(buildChip);
+    answer.insertAdjacentHTML("beforeend",`<span>${buildChip.dataset.buildWord}</span>`);
+    $("#builderFeedback").textContent="";
+    return;
+  }
+
+  const contractChoice=event.target.closest("[data-contract-choice]");
+  if(contractChoice){
+    const ok=contractChoice.dataset.correct==="true";
+    const feedback=$("#contractFeedback");
+    contractChoice.classList.add(ok?"correct":"wrong");
+    if(ok){
+      $("#contractOptions").querySelectorAll("[data-contract-choice]").forEach(btn=>btn.disabled=true);
+      const round=contractRounds[contractIndex];
+      if(feedback)feedback.textContent="Correct. Next question.";
+      speak(round.speak);
+      contractIndex++;
+      const finished=contractIndex>=contractRounds.length;
+      setTimeout(()=>{
+        renderContractRace();
+        if(finished)setTimeout(()=>go(1),900);
+      },780);
+    }else{
+      contractChoice.disabled=true;
+      if(feedback)feedback.textContent="Wrong. Try again. Look for the apostrophe.";
+    }
+    return;
+  }
+
+  const speedChoice=event.target.closest("[data-speed-choice]");
+  if(speedChoice){
+    const ok=speedChoice.dataset.correct==="true";
+    const scope=speedChoice.closest(".speed-card");
+    speedChoice.classList.add(ok?"correct":"wrong");
+    if(ok){
+      scope.querySelectorAll("[data-speed-choice]").forEach(btn=>btn.disabled=true);
+      const round=speedRounds[speedIndex];
+      setFeedback(scope,true,round.answer);
+      speak(`${round.question} ${round.answer}`);
+      speedIndex++;
+      setTimeout(renderSpeedRound,820);
+    }else{
+      speedChoice.disabled=true;
+      setFeedback(scope,false,"","Try again. Choose the full answer.");
+    }
+    return;
+  }
+
+  const answer=event.target.closest(".answer-btn[data-correct]");
+  if(answer&&!answer.dataset.rescueChoice){
+    const scope=getAnswerScope(answer);
+    const ok=answer.dataset.correct==="true";
+    answer.classList.add(ok?"correct":"wrong");
+    if(ok){
+      scope.querySelectorAll(".answer-btn[data-correct]").forEach(btn=>btn.disabled=true);
+      setFeedback(scope,true,answer.dataset.good||"Correct!");
+      speak(answer.textContent.trim());
+    }else{
+      answer.disabled=true;
+      setFeedback(scope,false,"",answer.dataset.bad||"Wrong. Try again. Choose another answer.");
+    }
+    return;
+  }
+
+  const rescueChoice=event.target.closest("[data-rescue-choice]");
+  if(rescueChoice){
+    const scope=rescueChoice.closest(".rescue-card");
+    const ok=rescueChoice.dataset.correct==="true";
+    scope.querySelectorAll("[data-rescue-choice]").forEach(btn=>btn.disabled=true);
+    rescueChoice.classList.add(ok?"correct":"wrong");
+    if(ok){
+      const round=rescueRounds[rescueIndex];
+      setFeedback(scope,true,`${round.pronoun} at ${round.article}.`);
+      speak(`Where's the ${round.job}? ${round.pronoun} at ${round.article}.`);
+      rescueIndex++;
+      setTimeout(renderRescue,780);
+    }else{
+      rescueChoice.disabled=true;
+      scope.querySelectorAll("[data-rescue-choice]").forEach(btn=>{
+        if(btn!==rescueChoice)btn.disabled=false;
+      });
+      setFeedback(scope,false,"","Try again. Choose the right place.");
+    }
+    return;
+  }
+
+  const listenCard=event.target.closest("[data-listen-card]");
+  if(listenCard){
+    const expected=listenOrder[listenStep];
+    const ok=listenCard.dataset.listenCard===expected;
+    const fb=$("#listenFeedback");
+    if(ok){
+      listenStep++;
+      listenCard.classList.add("correct");
+      listenCard.disabled=true;
+      $(".number-badge",listenCard).textContent=String(listenStep);
+      if(listenStep===listenOrder.length){
+        if(fb)fb.textContent="All numbered.";
+        celebrate();
+      }else if(fb){
+        fb.textContent="Next.";
+      }
+    }else{
+      listenCard.classList.add("wrong");
+      if(fb)fb.textContent="Try another picture.";
+      setTimeout(()=>listenCard.classList.remove("wrong"),420);
+    }
+    return;
+  }
+});
+
+prevBtn.addEventListener("click",()=>go(-1));
+nextBtn.addEventListener("click",()=>go(1));
+document.addEventListener("keydown",event=>{
+  const tag=event.target?.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA")return;
+  if(event.key==="ArrowRight"||event.key==="PageDown")go(1);
+  if(event.key==="ArrowLeft"||event.key==="PageUp")go(-1);
+});
+$$("[data-thief-steal]").forEach(button=>button.addEventListener("click",()=>runThiefTeach(button)));
+$$("[data-thief-reset]").forEach(button=>button.addEventListener("click",()=>resetThiefTeach(button)));
+const resetArticleButton=$("#resetArticlePractice");
+if(resetArticleButton)resetArticleButton.addEventListener("click",()=>resetAnswerButtons($("#articlePracticeSlide")));
+const contractRestartButton=$("#contractRestart");
+if(contractRestartButton)contractRestartButton.addEventListener("click",()=>{
+  contractIndex=0;
+  renderContractRace();
+});
+const speedRestartButton=$("#speedRestart");
+if(speedRestartButton)speedRestartButton.addEventListener("click",()=>{
+  speedIndex=0;
+  renderSpeedRound();
+});
+$("#resetListen").addEventListener("click",resetListen);
+$("#checkBuilder").addEventListener("click",()=>{
+  const panel=$("[data-builder-answer]");
+  const guess=$$("#buildAnswer span").map(span=>span.textContent).join(" ");
+  const ok=normalize(guess)===normalize(panel.dataset.builderAnswer);
+  $("#builderFeedback").textContent=ok?"Yes. Nice sentence.":"Try again. Check the word order.";
+  if(ok){
+    celebrate();
+    speak(panel.dataset.builderAnswer);
+  }
+});
+$("#undoBuilder").addEventListener("click",()=>{
+  const lastChip=buildHistory.pop();
+  const answer=$("#buildAnswer");
+  const lastWord=answer.lastElementChild;
+  if(!lastChip||!lastWord)return;
+  lastWord.remove();
+  lastChip.disabled=false;
+  lastChip.classList.remove("used");
+  $("#builderFeedback").textContent="";
+});
+$("#resetBuilder").addEventListener("click",()=>{
+  $("#buildAnswer").innerHTML="";
+  buildHistory.length=0;
+  $$("#builderBank [data-build-word]").forEach(btn=>{
+    btn.disabled=false;
+    btn.classList.remove("used");
+  });
+  $("#builderFeedback").textContent="";
+});
+$("#checkExit").addEventListener("click",()=>{
+  const input=$("#exitInput");
+  const ok=normalize(input.value)===normalize(input.dataset.answer);
+  input.classList.toggle("correct",ok);
+  input.classList.toggle("wrong",!ok);
+  $("#exitFeedback").textContent=ok?"Yes. He's at the hospital.":"Try again.";
+  if(ok)celebrate();
+});
+$("#exitInput").addEventListener("keydown",event=>{
+  if(event.key==="Enter")$("#checkExit").click();
+});
+
+renderRescue();
+renderContractRace();
+renderSpeedRound();
+resetListen();
+updateNav();
+</script>
+</body>
+</html>
